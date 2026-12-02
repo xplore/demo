@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Search</title>
+	<link rel="stylesheet" th:href="@{/styles.css}">
+</head>
+<body>
+	<main>
+		<h1>Search</h1>
+		<p class="intro">Enter a phrase. This page runs it as a Google search and lists the results here.</p>
+		<form method="get" th:action="@{/}">
+			<label for="q">Search text</label>
+			<div class="row">
+				<input id="q" name="q" type="text" maxlength="200" required
+					th:value="${query}" placeholder="What do you want to look up?">
+				<button type="submit">Search</button>
+			</div>
+		</form>
+		<p class="error" th:if="${error}" th:text="${error}" role="alert"></p>
+		<p class="message" th:if="${message}" th:text="${message}"></p>
+		<section th:if="${results != null and !results.isEmpty()}">
+			<p class="count" th:text="|${#lists.size(results)} results for ${query}|"></p>
+			<ol>
+				<li th:each="result : ${results}">
+					<a th:href="${result.url}" th:text="${result.title}" target="_blank" rel="noopener noreferrer"></a>
+					<div class="url" th:text="${result.url}"></div>
+					<p class="snippet" th:if="${result.snippet != ''}" th:text="${result.snippet}"></p>
+				</li>
+			</ol>
+		</section>
+	</main>
+	<script>
+		document.querySelector("form").addEventListener("submit", function () {
+			const button = this.querySelector("button");
+			button.disabled = true;
+			button.textContent = "Searching…";
+		});
+	</script>
+</body>
+</html>

@@ -1,0 +1,115 @@
+body {
+	margin: 0;
+	background: #f6f4ef;
+	color: #1c1b19;
+	font-family: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+}
+
+main {
+	max-width: 740px;
+	margin: 48px auto;
+	padding: 0 20px 48px;
+}
+
+h1 {
+	margin: 0 0 8px;
+	font-size: 2.2rem;
+	font-weight: 500;
+}
+
+.intro {
+	margin: 0 0 24px;
+	color: #4e4a43;
+}
+
+label {
+	display: block;
+	margin-bottom: 8px;
+	font-size: 0.95rem;
+}
+
+.row {
+	display: flex;
+	gap: 8px;
+}
+
+input {
+	flex: 1;
+	min-width: 0;
+	padding: 12px 14px;
+	border: 1px solid #c8c2b6;
+	border-radius: 8px;
+	background: #fff;
+	color: inherit;
+	font: inherit;
+	font-size: 1.05rem;
+}
+
+button {
+	padding: 12px 18px;
+	border: 0;
+	border-radius: 8px;
+	background: #1c1b19;
+	color: #f6f4ef;
+	font: inherit;
+	cursor: pointer;
+}
+
+button:disabled {
+	opacity: 0.7;
+	cursor: wait;
+}
+
+.error,
+.message {
+	margin-top: 20px;
+}
+
+.error {
+	color: #8a1f1f;
+}
+
+.count {
+	margin: 28px 0 0;
+	color: #4e4a43;
+}
+
+ol {
+	margin: 8px 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+li {
+	padding: 18px 0;
+	border-top: 1px solid #e2dcd0;
+}
+
+a {
+	color: #143d66;
+	font-size: 1.2rem;
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+.url {
+	margin-top: 4px;
+	color: #2f6b45;
+	font-family: Consolas, "Courier New", monospace;
+	font-size: 0.82rem;
+	word-break: break-all;
+}
+
+.snippet {
+	margin: 8px 0 0;
+	line-height: 1.45;
+}
+
+@media (max-width: 560px) {
+	.row {
+		flex-direction: column;
+	}
+}
