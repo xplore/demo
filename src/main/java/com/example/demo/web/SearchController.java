@@ -2,7 +2,7 @@ package com.example.demo.web;
 
 import java.util.List;
 
-import com.example.demo.search.GoogleSearchService;
+import com.example.demo.search.WebSearchService;
 import com.example.demo.search.SearchException;
 import com.example.demo.search.SearchResult;
 
@@ -14,9 +14,9 @@ import org.springframework.web.bind.annotation.RequestParam;
 @Controller
 public class SearchController {
 
-	private final GoogleSearchService searchService;
+	private final WebSearchService searchService;
 
-	public SearchController(GoogleSearchService searchService) {
+	public SearchController(WebSearchService searchService) {
 		this.searchService = searchService;
 	}
 

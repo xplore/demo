@@ -1,0 +1,12 @@
+.git
+.github
+.idea
+.vscode
+*.iml
+*.code-workspace
+target
+build
+.mvn/wrapper/maven-wrapper.jar
+.DS_Store
+.env
+.env.*
