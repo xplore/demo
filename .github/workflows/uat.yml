@@ -1,0 +1,26 @@
+name: Deploy local UAT
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: local-uat
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Build and deploy on laptop
+    runs-on: [self-hosted, Windows, X64]
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Build and start UAT
+        shell: powershell
+        env:
+          APP_PORT: "8081"
+        run: docker compose -p demo-uat up -d --build
