@@ -20,7 +20,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Build and start UAT
-        shell: powershell
+        shell: cmd
         env:
           APP_PORT: "8081"
         run: docker compose -p demo-uat up -d --build
